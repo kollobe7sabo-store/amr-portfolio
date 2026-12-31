@@ -12,6 +12,11 @@ const STATIONS=[
 const canvas=document.getElementById("canvas"),ctx=canvas.getContext("2d");
 const bigSentence=document.getElementById("big-sentence"),sideText=document.getElementById("side-text");
 const images=new Array(STATIONS.length).fill(null);
+const NB=STATIONS.findIndex(s=>s.img&&s.img.includes("station-notebook"));
+const FRAMES=96, frames=new Array(FRAMES).fill(null);
+for(let k=0;k<FRAMES;k++){const im=new Image();
+ im.onload=()=>{frames[k]=im;if(Math.round(current)===NB)draw(current);};
+ im.src="assets/notebook-frames/frame-"+String(k+1).padStart(4,"0")+".webp";}
 const toLoad=STATIONS.map((s,i)=>({src:s.img,i})).filter(x=>x.src);
 let loaded=0;
 function onProgress(){loaded++;const p=Math.round(loaded/toLoad.length*100);
@@ -28,8 +33,11 @@ function drawCover(im,a){if(!im)return;const cw=canvas.width,ch=canvas.height;
  const s=Math.max(cw/im.width,ch/im.height),w=im.width*s,h=im.height*s;
  ctx.globalAlpha=a;ctx.drawImage(im,(cw-w)/2,(ch-h)/2,w,h);ctx.globalAlpha=1;}
 function draw(t){ctx.fillStyle="#fbf4e8";ctx.fillRect(0,0,canvas.width,canvas.height);
- const i=Math.floor(t),f=t-i;drawCover(images[i],1);
- if(f>0&&images[i+1])drawCover(images[i+1],f);
+ const i=Math.floor(t),f=t-i;
+ const nbFrame=frames[Math.min(FRAMES-1,Math.max(0,Math.round((t-(NB-.5))*FRAMES)))];
+ if(i===NB&&nbFrame){drawCover(nbFrame,1);}
+ else{drawCover(images[i],1);
+  if(f>0&&images[i+1])drawCover(i+1===NB&&frames[0]?frames[0]:images[i+1],f);}
  const si=STATIONS.findIndex(s=>s.sentence);
  bigSentence.style.opacity=Math.max(0,1-Math.abs(t-si)*1.6);
  sideText.style.visibility=STATIONS[Math.round(t)].sentence?"hidden":"visible";}
