@@ -39,7 +39,7 @@ function draw(t){ctx.fillStyle="#fbf4e8";ctx.fillRect(0,0,canvas.width,canvas.he
  else if(t>=NB-.2&&t<NB&&nbFrame){drawCover(images[NB],1);drawCover(nbFrame,(t-(NB-.2))/.2);}
  else if(t>=NB&&t<NB+.45&&nbFrame){drawCover(nbFrame,1);}
  else if(t>=NB+.45&&t<NB+.65&&nbFrame){drawCover(nbFrame,1-(t-(NB+.45))/.2);}
- else{drawCover(images[i],1);
+ else if(i!==NB){drawCover(images[i],1);
   if(f>0&&images[i+1]&&i+1!==NB)drawCover(images[i+1],f);}
  const si=STATIONS.findIndex(s=>s.sentence);
  bigSentence.style.opacity=Math.max(0,1-Math.abs(t-si)*1.6);
