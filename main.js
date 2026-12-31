@@ -62,7 +62,7 @@ function start(){
  gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
  const state={t:0};
  gsap.to(state,{t:STATIONS.length-1,ease:"none",scrollTrigger:{
-  trigger:"#story",start:"top top",end:"+="+(STATIONS.length*110)+"%",
+  trigger:"#story",start:"top top",end:"+="+(STATIONS.length*190)+"%",
   pin:true,scrub:.6,
   onUpdate(self){current=state.t;draw(state.t);showText(Math.round(state.t));
    document.getElementById("progress-fill").style.width=(self.progress*100)+"%";}}});
