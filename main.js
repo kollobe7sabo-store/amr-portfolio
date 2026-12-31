@@ -35,7 +35,7 @@ function drawCover(im,a){if(!im)return;const cw=canvas.width,ch=canvas.height;
 function draw(t){ctx.fillStyle="#fbf4e8";ctx.fillRect(0,0,canvas.width,canvas.height);
  const i=Math.floor(t),f=t-i;
  const nbFrame=frames[Math.min(FRAMES-1,Math.max(0,Math.round((t-(NB-.5))*FRAMES)))];
- if(t>=NB-.5&&t<=NB+.5&&nbFrame){drawCover(nbFrame,1);}
+ if(t>=NB-.15&&t<=NB+.5&&nbFrame){drawCover(images[NB],1);drawCover(nbFrame,Math.min(1,(t-(NB-.15))/.2));}
  else{drawCover(images[i],1);
   if(f>0&&images[i+1])drawCover(images[i+1],f);}
  const si=STATIONS.findIndex(s=>s.sentence);
@@ -65,6 +65,11 @@ function start(){
   trigger:"#story",start:"top top",end:"+="+(STATIONS.length*190)+"%",
   pin:true,scrub:.6,
   onUpdate(self){current=state.t;draw(state.t);showText(Math.round(state.t));
+   if(state.t>NB+.05&&shown===NB&&!showText.nb2){showText.nb2=true;
+    document.getElementById("st-title").textContent="نموذج للنوتة";
+    document.getElementById("st-body").textContent="دي النوتة اللي اشتغلت عليها بمساعدة صاحبي أحمد زهران، وبعنا منها أكتر من 300 نسخة حول مصر كلها.";
+    gsap.fromTo(sideText,{opacity:0,y:60},{opacity:1,y:0,duration:.9,ease:"power4.out"});}
+   if(state.t<=NB+.05)showText.nb2=false;
    document.getElementById("progress-fill").style.width=(self.progress*100)+"%";}}});
  draw(0);showText(0);
 }
