@@ -1,13 +1,13 @@
 gsap.registerPlugin(ScrollTrigger);
 const STATIONS=[
- {img:"assets/hero.webp",year:"",age:"",title:"أنا محمد مصطفى علي حسنين",body:"طالب في كلية العلوم بجامعة أسيوط، ودي كل مراحل حياتي باختصار"},
- {img:"assets/age-13-2021.webp",year:"2020",age:"12 سنة",title:"بداية البرمجة والقراءة",body:"بدأت أتعلم البرمجة، وفي نفس الفترة اشتغلت في تصحيح نصوص كتب محولة لـPDF فقرأت كتب كتير نمت وعيي."},
+ {img:"assets/hero.webp",year:"",age:"",title:"أنا محمد مصطفى علي حسنين",body:"طالب في كلية العلوم بجامعة أسيوط، وليدر الدفعة وحلقة الوصل بين الطلبة والدكاترة، بجمع الأسئلة وأنظمها. ودي كل مراحل حياتي باختصار"},
+ {img:"assets/age-13-2021.webp",year:"2020",age:"12 سنة",title:"بداية البرمجة والقراءة",body:"بدأت أتعلم البرمجة بنفسي، وفي نفس الفترة اشتغلت في تصحيح نصوص كتب محولة لـPDF فقرأت كتب كتير نمت وعيي من غير ما أحس."},
  {img:"assets/station-2024.webp",year:"2023",age:"15 سنة",title:"تصوير ومونتاج وقرآن",body:"اتعلمت التصوير ومونتاج الفيديوهات، وشاركت في دورة تحفيظ قرآن واتخرجت منها بشهادة تقدير في شهر 9."},
- {img:"assets/station-notebook-2024.webp",year:"مارس 2024",age:"16 سنة",title:"نوت بوك رمضان",body:"عملت نوتة رمضانية وطبعتها وبعتها بالحجز المسبق. فترة ضغط بدني وذهني لكن قاومت وما استسلمتش."},
- {img:null,year:"تالتة ثانوي",age:"17 سنة",title:"التطوع مع رسالة",body:"تطوعت مع جمعية رسالة في تركيب مواسير مياه لمنازل محتاجين، وكنت حلقة الوصل بين الفرق."},
+ {img:"assets/station-notebook-2024.webp",year:"مارس 2024",age:"16 سنة",title:"نوت بوك رمضان",body:"عملت نوتة رمضانية وطبعتها وبعتها بالحجز المسبق بدل ما أطبع كمية وأخاطر. فترة ضغط بدني وذهني لكن قاومت وما استسلمتش، وعلمت صاحبي التعامل والتفاوض مع الناس."},
+ {img:null,year:"تالتة ثانوي",age:"17 سنة",title:"التطوع مع رسالة",body:"تطوعت مع جمعية رسالة في تركيب مواسير مياه لمنازل محتاجين، وتطوعت من نفسي أكون حلقة الوصل بين فرق متباعدة رغم ذعري، لفيت على كل فريق ووثقت التقارير بالتصوير. اتعلمت إن الخوف مش معناه عدم القدرة، ومن يومها بختار المهمات الصعبة."},
  {img:null,sentence:true},
- {img:"assets/station-university-store.webp",year:"الجامعة",age:"18 سنة",title:"الجامعة وفكرة الستور",body:"دخلت كلية العلوم، وجالي إلهام فكرة الستور الأونلاين، وكرست كل اللي اتعلمته فيه: برمجة وتصوير وتعامل مبكر مع الـAI وقراءة."},
- {img:"assets/station-ugrad.webp",year:"دلوقتي",age:"عندي 19 سنة",title:"Global UGRAD",body:"بقدم على منحة Global UGRAD لسمستر ممول بالكامل في أمريكا."},
+ {img:"assets/station-university-store.webp",year:"الجامعة",age:"18 سنة",title:"الجامعة وفكرة الستور",body:"دخلت كلية العلوم وهدفي قسم علوم الحاسب. بنيت وشغلت ستور أونلاين حقيقي في أسيوط، وجهزت ملفات مذاكرة من الصفر وشاركتها مع الدفعة كلها، وبنيت موديل فيزياء تفاعلي ثلاثي الأبعاد من محاضرات الكلية."},
+ {img:"assets/station-ugrad.webp",year:"دلوقتي",age:"عندي 19 سنة",title:"Global UGRAD",body:"بقدم على منحة Global UGRAD لسمستر ممول بالكامل في أمريكا. إنجليزيتي في الاستماع قوية جدًا، بفهم 90 ل95% من المحادثات والمحتوى العلمي، وشغال على المحادثة. وهدفي أرجع أسيوط أشارك اللي اتعلمته مع دفعتي ومجتمعي."},
 ];
 const canvas=document.getElementById("canvas"),ctx=canvas.getContext("2d");
 const bigSentence=document.getElementById("big-sentence"),sideText=document.getElementById("side-text");
@@ -76,3 +76,30 @@ function start(){
    document.getElementById("progress-fill").style.width=(self.progress*100)+"%";}}});
  draw(0);showText(0);
 }
+
+const EN=[
+ {year:"",age:"",title:"I am Mohammed Mostafa Ali Hassanein",body:"A student at the Faculty of Science, Assiut University, and cohort leader and liaison between students and lecturers. And this is my whole journey in brief."},
+ {year:"2020",age:"I was 12",title:"Programming and reading begin",body:"I started learning programming on my own, and in the same period I proofread books converted to PDF, so I read many books that grew my awareness without me noticing."},
+ {year:"2023",age:"I was 15",title:"Photography, editing and Quran",body:"I learned photography and video editing, and joined a Quran memorization course, graduating with a certificate of appreciation in September."},
+ {year:"March 2024",age:"I was 16",title:"The Ramadan notebook",body:"I made a Ramadan notebook, printed it and sold it by pre-order instead of printing a quantity and risking it. A period of physical and mental pressure, but I resisted and did not surrender, and I taught my friend how to deal and negotiate with people."},
+ {year:"Third secondary",age:"I was 17",title:"Volunteering with Resala",body:"I volunteered with Resala Association installing water pipes for needy homes, and volunteered myself as liaison between distant teams despite my panic, visiting every team and documenting reports with photography. I learned fear does not mean inability, and since then I choose the difficult tasks."},
+ null,
+ {year:"University",age:"I was 18",title:"University and the store idea",body:"I entered the Faculty of Science aiming for Computer Science. I built and run a real online store in Assiut, prepared study files from zero and shared them with the whole cohort, and built an interactive 3D physics model from the course lectures."},
+ {year:"Now",age:"I am 19",title:"Global UGRAD",body:"I am applying to the Global UGRAD scholarship for a fully funded semester in America. My English listening is very strong, I understand 90 to 95% of conversations and scientific content, and I am working on speaking. My goal is to return to Assiut and share what I learned with my cohort and community."}];
+let lang="ar";
+const langBtn=document.getElementById("lang-btn");
+langBtn.onclick=()=>{lang=lang==="ar"?"en":"ar";
+ langBtn.textContent=lang==="ar"?"English":"العربية";
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.getElementById("big-sentence").textContent=lang==="ar"?"بعد مرور عام تالتة ثانوي":"After a year of third secondary passed";
+ const keep=shown;shown=-1;showText(keep<0?0:keep);};
+const _showText=showText;
+showText=function(i){_showText(i);
+ if(lang==="en"&&EN[i]){const e=EN[i];
+  document.getElementById("st-year").textContent=e.year;
+  document.getElementById("st-age").textContent=e.age;
+  document.getElementById("st-title").textContent=e.title;
+  document.getElementById("st-body").textContent=e.body;}};
+setInterval(()=>{langBtn.style.opacity=current<.5?"1":"0";
+ langBtn.style.pointerEvents=current<.5?"auto":"none";},200);
