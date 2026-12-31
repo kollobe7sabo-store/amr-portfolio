@@ -35,9 +35,9 @@ function drawCover(im,a){if(!im)return;const cw=canvas.width,ch=canvas.height;
 function draw(t){ctx.fillStyle="#fbf4e8";ctx.fillRect(0,0,canvas.width,canvas.height);
  const i=Math.floor(t),f=t-i;
  const nbFrame=frames[Math.min(FRAMES-1,Math.max(0,Math.round((t-(NB-.5))*FRAMES)))];
- if(i===NB&&nbFrame){drawCover(nbFrame,1);}
+ if(t>=NB-.5&&t<=NB+.5&&nbFrame){drawCover(nbFrame,1);}
  else{drawCover(images[i],1);
-  if(f>0&&images[i+1])drawCover(i+1===NB&&frames[0]?frames[0]:images[i+1],f);}
+  if(f>0&&images[i+1])drawCover(images[i+1],f);}
  const si=STATIONS.findIndex(s=>s.sentence);
  bigSentence.style.opacity=Math.max(0,1-Math.abs(t-si)*1.6);
  sideText.style.visibility=STATIONS[Math.round(t)].sentence?"hidden":"visible";}
