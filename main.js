@@ -12,7 +12,7 @@ const STATIONS=[
 const canvas=document.getElementById("canvas"),ctx=canvas.getContext("2d");
 const bigSentence=document.getElementById("big-sentence"),sideText=document.getElementById("side-text");
 const images=new Array(STATIONS.length).fill(null);
-const QI=2,quran=["group","receiving","selfie-certificate"].map(n=>{const im=new Image();im.src="assets/quran/"+n+".webp";return im;});
+const QI=2,quran=["group","receiving","selfie-certificate"].map(n=>{const im=new Image();im.src="assets/quran-photos/"+n+".webp";return im;});
 const NB=STATIONS.findIndex(s=>s.img&&s.img.includes("station-notebook"));
 const FRAMES=96, frames=new Array(FRAMES).fill(null);
 for(let k=0;k<FRAMES;k++){const im=new Image();
