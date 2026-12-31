@@ -29,3 +29,9 @@ body{background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Taho
 }
 
 #lang-btn{position:fixed;top:18px;left:18px;z-index:50;background:#2b2118;color:#fbf4e8;border:0;border-radius:999px;padding:10px 18px;font-size:15px;cursor:pointer;transition:opacity .5s}
+@media(max-width:700px){
+ #progress-wrap{top:14px;left:22vw;right:4vw}
+ #lang-btn{top:10px;left:10px;padding:7px 13px;font-size:13px}
+ #st-title{font-size:24px}
+ #side-text{bottom:3vh}
+}
