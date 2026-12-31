@@ -39,7 +39,9 @@ function draw(t){ctx.fillStyle="#fbf4e8";ctx.fillRect(0,0,canvas.width,canvas.he
  if(t>=QI-.5&&t<QI+.65){const seq=[images[QI],...quran];
   const p=Math.min(2.999,Math.max(0,(t-(QI-.5))/1.15*3));
   const si=Math.floor(p),sf=p-si;
-  drawCover(seq[si],1);if(sf>.7&&seq[si+1])drawCover(seq[si+1],(sf-.7)/.3);}
+  if(si===0&&sf<.3){drawCover(images[QI-1],1);drawCover(seq[0],sf/.3);}
+  else drawCover(seq[si],1);
+  if(sf>.7&&seq[si+1])drawCover(seq[si+1],(sf-.7)/.3);}
  else if(t>=NB-.5&&t<NB-.2){drawCover(images[NB-1],1);drawCover(images[NB],(t-(NB-.5))/.3);}
  else if(t>=NB-.2&&t<NB&&nbFrame){drawCover(images[NB],1);drawCover(nbFrame,(t-(NB-.2))/.2);}
  else if(t>=NB&&t<NB+.45&&nbFrame){drawCover(nbFrame,1);}
