@@ -12,6 +12,7 @@ const STATIONS=[
 const canvas=document.getElementById("canvas"),ctx=canvas.getContext("2d");
 const bigSentence=document.getElementById("big-sentence"),sideText=document.getElementById("side-text");
 const images=new Array(STATIONS.length).fill(null);
+const QI=2,quran=["group","receiving","selfie-certificate"].map(n=>{const im=new Image();im.src="assets/quran/"+n+".webp";return im;});
 const NB=STATIONS.findIndex(s=>s.img&&s.img.includes("station-notebook"));
 const FRAMES=96, frames=new Array(FRAMES).fill(null);
 for(let k=0;k<FRAMES;k++){const im=new Image();
@@ -35,7 +36,11 @@ function drawCover(im,a){if(!im)return;const cw=canvas.width,ch=canvas.height;
 function draw(t){ctx.fillStyle="#fbf4e8";ctx.fillRect(0,0,canvas.width,canvas.height);
  const i=Math.floor(t),f=t-i;
  const nbFrame=frames[Math.min(FRAMES-1,Math.max(0,Math.round((t-NB+.2)/.65*FRAMES)))];
- if(t>=NB-.5&&t<NB-.2){drawCover(images[NB-1],1);drawCover(images[NB],(t-(NB-.5))/.3);}
+ if(t>=QI-.5&&t<QI+.65){const seq=[images[QI],...quran];
+  const p=Math.min(2.999,Math.max(0,(t-(QI-.5))/1.15*3));
+  const si=Math.floor(p),sf=p-si;
+  drawCover(seq[si],1);if(sf>.7&&seq[si+1])drawCover(seq[si+1],(sf-.7)/.3);}
+ else if(t>=NB-.5&&t<NB-.2){drawCover(images[NB-1],1);drawCover(images[NB],(t-(NB-.5))/.3);}
  else if(t>=NB-.2&&t<NB&&nbFrame){drawCover(images[NB],1);drawCover(nbFrame,(t-(NB-.2))/.2);}
  else if(t>=NB&&t<NB+.45&&nbFrame){drawCover(nbFrame,1);}
  else if(t>=NB+.45&&t<NB+.65&&nbFrame){drawCover(nbFrame,1-(t-(NB+.45))/.2);}
