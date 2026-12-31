@@ -35,3 +35,5 @@ body{background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Taho
  #st-title{font-size:24px}
  #side-text{bottom:3vh}
 }
+
+#st-link{display:inline-block;margin-top:14px;color:var(--accent);font-weight:800;text-decoration:underline;text-underline-offset:5px}

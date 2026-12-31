@@ -1,7 +1,7 @@
 gsap.registerPlugin(ScrollTrigger);
 const STATIONS=[
  {img:"assets/hero.webp",year:"",age:"",title:"أنا محمد مصطفى علي حسنين",body:"طالب في كلية العلوم بجامعة أسيوط، وليدر الدفعة وحلقة الوصل بين الطلبة والدكاترة، بجمع الأسئلة وأنظمها. ودي كل مراحل حياتي باختصار"},
- {img:"assets/age-13-2021.webp",year:"2020",age:"12 سنة",title:"بداية البرمجة",body:"بدأت أتعلم البرمجة بنفسي."},
+ {img:"assets/age-13-2021.webp",year:"2020",age:"12 سنة",title:"بداية البرمجة والقراءة",body:"بدأت أتعلم البرمجة بنفسي، وفي نفس الفترة اشتغلت في تصحيح نصوص كتب محولة لـPDF فقرأت كتب كتير نمت وعيي من غير ما أحس."},
  {img:"assets/station-2024.webp",year:"2023",age:"15 سنة",title:"تصوير ومونتاج وقرآن",body:"اتعلمت التصوير ومونتاج الفيديوهات، وشاركت في دورة تحفيظ قرآن واتخرجت منها بشهادة تقدير في شهر 9."},
  {img:"assets/station-notebook-2024.webp",year:"مارس 2024",age:"16 سنة",title:"نوت بوك رمضان",body:"عملت نوتة رمضانية وطبعتها وبعتها بالحجز المسبق بدل ما أطبع كمية وأخاطر. فترة ضغط بدني وذهني لكن قاومت وما استسلمتش، وعلمت صاحبي التعامل والتفاوض مع الناس."},
  {img:null,year:"تالتة ثانوي",age:"17 سنة",title:"التطوع مع رسالة",body:"تطوعت مع جمعية رسالة في تركيب مواسير مياه لمنازل محتاجين، وتطوعت من نفسي أكون حلقة الوصل بين فرق متباعدة رغم ذعري، لفيت على كل فريق ووثقت التقارير بالتصوير. اتعلمت إن الخوف مش معناه عدم القدرة، ومن يومها بختار المهمات الصعبة."},
@@ -36,13 +36,7 @@ function drawCover(im,a){if(!im)return;const cw=canvas.width,ch=canvas.height;
 function draw(t){ctx.fillStyle="#fbf4e8";ctx.fillRect(0,0,canvas.width,canvas.height);
  const i=Math.floor(t),f=t-i;
  const nbFrame=frames[Math.min(FRAMES-1,Math.max(0,Math.round((t-NB+.2)/.65*FRAMES)))];
- if(t>=QI-.5&&t<QI+.65){const seq=[images[QI],...quran];
-  const p=Math.min(2.999,Math.max(0,(t-(QI-.5))/1.15*3));
-  const si=Math.floor(p),sf=p-si;
-  if(si===0&&sf<.3){drawCover(images[QI-1],1);drawCover(seq[0],sf/.3);}
-  else drawCover(seq[si],1);
-  if(sf>.7&&seq[si+1])drawCover(seq[si+1],(sf-.7)/.3);}
- else if(t>=NB-.5&&t<NB-.2){drawCover(images[NB-1],1);drawCover(images[NB],(t-(NB-.5))/.3);}
+else if(t>=NB-.5&&t<NB-.2){drawCover(images[NB-1],1);drawCover(images[NB],(t-(NB-.5))/.3);}
  else if(t>=NB-.2&&t<NB&&nbFrame){drawCover(images[NB],1);drawCover(nbFrame,(t-(NB-.2))/.2);}
  else if(t>=NB&&t<NB+.45&&nbFrame){drawCover(nbFrame,1);}
  else if(t>=NB+.45&&t<NB+.65&&nbFrame){drawCover(nbFrame,1-(t-(NB+.45))/.2);}
@@ -110,3 +104,13 @@ showText=function(i){_showText(i);
   document.getElementById("st-body").textContent=e.body;}};
 setInterval(()=>{langBtn.style.opacity=current<.5?"1":"0";
  langBtn.style.pointerEvents=current<.5?"auto":"none";},200);
+
+const LINKS={2:["عرض الصور","https://github.com/kollobe7sabo-store/amr-portfolio/tree/main/assets/quran-photos"],
+4:["عرض الصور","https://drive.google.com/file/d/1nPyG9sVWyJoZvDcB9EUTXtnr4JPnP-ZJ/view"],
+6:["عرض الاستور","https://kollobe7sabo.kollo-company.workers.dev"]};
+const linkEl=document.createElement("a");linkEl.id="st-link";linkEl.target="_blank";
+document.getElementById("side-text").appendChild(linkEl);
+const _st2=showText;
+showText=function(i){_st2(i);const L=LINKS[i];
+ linkEl.style.display=L?"inline-block":"none";
+ if(L){linkEl.textContent=L[0];linkEl.href=L[1];}};
