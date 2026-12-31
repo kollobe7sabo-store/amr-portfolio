@@ -36,7 +36,7 @@ function drawCover(im,a){if(!im)return;const cw=canvas.width,ch=canvas.height;
 function draw(t){ctx.fillStyle="#fbf4e8";ctx.fillRect(0,0,canvas.width,canvas.height);
  const i=Math.floor(t),f=t-i;
  const nbFrame=frames[Math.min(FRAMES-1,Math.max(0,Math.round((t-NB+.2)/.65*FRAMES)))];
-else if(t>=NB-.5&&t<NB-.2){drawCover(images[NB-1],1);drawCover(images[NB],(t-(NB-.5))/.3);}
+if(t>=NB-.5&&t<NB-.2){drawCover(images[NB-1],1);drawCover(images[NB],(t-(NB-.5))/.3);}
  else if(t>=NB-.2&&t<NB&&nbFrame){drawCover(images[NB],1);drawCover(nbFrame,(t-(NB-.2))/.2);}
  else if(t>=NB&&t<NB+.45&&nbFrame){drawCover(nbFrame,1);}
  else if(t>=NB+.45&&t<NB+.65&&nbFrame){drawCover(nbFrame,1-(t-(NB+.45))/.2);}
