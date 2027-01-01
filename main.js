@@ -42,7 +42,7 @@ function draw(t){ctx.fillStyle="#fbf4e8";ctx.fillRect(0,0,canvas.width,canvas.he
  else if(t>=NB+.45&&t<NB+.8&&nbFrame){drawCover(images[NB+1],1);drawCover(nbFrame,1-(t-(NB+.45))/.35);}
  else{const si2=STATIONS.findIndex(s=>s.sentence);
   let a=1;if(i===si2-1&&f>.65)a=1-(f-.65)/.35;
-  if(i===si2)a=Math.max(0,1-f/.35);
+  if(i===si2)a=0;
   drawCover(images[i===si2?si2-1:i],a);
   if(f>.65&&images[i+1]&&i+1!==si2)drawCover(images[i+1],(f-.65)/.35);}
  const si=STATIONS.findIndex(s=>s.sentence);
