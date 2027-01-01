@@ -108,9 +108,7 @@ showText=function(i){_showText(i);
 setInterval(()=>{langBtn.style.opacity=current<.5?"1":"0";
  langBtn.style.pointerEvents=current<.5?"auto":"none";},200);
 
-const LINKS={2:["عرض الصور","https://github.com/kollobe7sabo-store/amr-portfolio/tree/main/assets/quran-photos"],
-4:["عرض الصور","https://drive.google.com/file/d/1nPyG9sVWyJoZvDcB9EUTXtnr4JPnP-ZJ/view"],
-6:["عرض الاستور","https://kollobe7sabo.kollo-company.workers.dev"]};
+const LINKS={6:["عرض الاستور","https://kollobe7sabo.kollo-company.workers.dev"]};
 const linkEl=document.createElement("a");linkEl.id="st-link";linkEl.target="_blank";
 document.getElementById("side-text").appendChild(linkEl);
 const _st2=showText;
