@@ -34,14 +34,14 @@ function drawCover(im,a){if(!im)return;const cw=canvas.width,ch=canvas.height;
  const s=Math.max(cw/im.width,ch/im.height),w=im.width*s,h=im.height*s;
  ctx.globalAlpha=a;ctx.drawImage(im,(cw-w)/2,(ch-h)/2,w,h);ctx.globalAlpha=1;}
 function draw(t){ctx.fillStyle="#fbf4e8";ctx.fillRect(0,0,canvas.width,canvas.height);
- const i=Math.floor(t),f=t-i;
+ const i=Math.min(STATIONS.length-1,Math.max(0,Math.floor(t))),f=t-i;
  const nbFrame=frames[Math.min(FRAMES-1,Math.max(0,Math.round((t-NB+.2)/.65*FRAMES)))];
-if(t>=NB-.5&&t<NB-.2){drawCover(images[NB-1],1);drawCover(images[NB],(t-(NB-.5))/.3);}
+ if(t>=NB-.5&&t<NB-.2){drawCover(images[NB-1],1);drawCover(images[NB],(t-(NB-.5))/.3);}
  else if(t>=NB-.2&&t<NB&&nbFrame){drawCover(images[NB],1);drawCover(nbFrame,(t-(NB-.2))/.2);}
  else if(t>=NB&&t<NB+.45&&nbFrame){drawCover(nbFrame,1);}
- else if(t>=NB+.45&&t<NB+.65&&nbFrame){drawCover(nbFrame,1-(t-(NB+.45))/.2);}
- else if(i!==NB){drawCover(images[i],1);
-  if(f>0&&images[i+1]&&i+1!==NB)drawCover(images[i+1],f);}
+ else if(t>=NB+.45&&t<NB+.8&&nbFrame){drawCover(images[NB+1],1);drawCover(nbFrame,1-(t-(NB+.45))/.35);}
+ else{drawCover(images[i],1);
+  if(f>.65&&images[i+1])drawCover(images[i+1],(f-.65)/.35);}
  const si=STATIONS.findIndex(s=>s.sentence);
  bigSentence.style.opacity=Math.max(0,1-Math.abs(t-si)*1.6);
  sideText.style.visibility=STATIONS[Math.round(t)].sentence?"hidden":"visible";}
