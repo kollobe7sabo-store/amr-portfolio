@@ -30,10 +30,19 @@ function resize(){const d=Math.min(devicePixelRatio||1,2);
  canvas.width=innerWidth*d;canvas.height=innerHeight*d;}
 let current=0;
 addEventListener("resize",()=>{resize();draw(current);});resize();
-function drawCover(im,a){if(!im)return;const cw=canvas.width,ch=canvas.height;
+const featherCache=new Map();
+function feathered(im){if(featherCache.has(im))return featherCache.get(im);
+ const c=document.createElement("canvas");c.width=im.width;c.height=im.height;
+ const x=c.getContext("2d");x.drawImage(im,0,0);
+ x.globalCompositeOperation="destination-in";
+ const g=x.createRadialGradient(im.width/2,im.height/2,Math.min(im.width,im.height)*.28,im.width/2,im.height/2,Math.max(im.width,im.height)*.62);
+ g.addColorStop(0,"rgba(0,0,0,1)");g.addColorStop(.75,"rgba(0,0,0,1)");g.addColorStop(1,"rgba(0,0,0,0)");
+ x.fillStyle=g;x.fillRect(0,0,im.width,im.height);
+ featherCache.set(im,c);return c;}
+function drawCover(im,a){if(!im||a<=0)return;const cw=canvas.width,ch=canvas.height;
  const maxW=cw*.82,maxH=ch*.86,s=Math.min(maxW/im.width,maxH/im.height);
  const w=im.width*s,h=im.height*s;
- ctx.globalAlpha=a;ctx.drawImage(im,(cw-w)/2,ch/3-h*.28,w,h);ctx.globalAlpha=1;}
+ ctx.globalAlpha=a;ctx.drawImage(feathered(im),(cw-w)/2,ch/3-h*.28,w,h);ctx.globalAlpha=1;}
 function draw(t){ctx.fillStyle="#fbf4e8";ctx.fillRect(0,0,canvas.width,canvas.height);
  const i=Math.min(STATIONS.length-1,Math.max(0,Math.floor(t))),f=t-i;
  const nbFrame=frames[Math.min(FRAMES-1,Math.max(0,Math.round((t-NB+.2)/.65*FRAMES)))];
@@ -41,8 +50,11 @@ function draw(t){ctx.fillStyle="#fbf4e8";ctx.fillRect(0,0,canvas.width,canvas.he
  else if(t>=NB-.2&&t<NB&&nbFrame){drawCover(images[NB],1);drawCover(nbFrame,(t-(NB-.2))/.2);}
  else if(t>=NB&&t<NB+.45&&nbFrame){drawCover(nbFrame,1);}
  else if(t>=NB+.45&&t<NB+.8&&nbFrame){drawCover(images[NB+1],1);drawCover(nbFrame,1-(t-(NB+.45))/.35);}
- else{drawCover(images[i],1);
-  if(f>.65&&images[i+1])drawCover(images[i+1],(f-.65)/.35);}
+ else{const si2=STATIONS.findIndex(s=>s.sentence);
+  let a=1;if(i===si2-1&&f>.65)a=1-(f-.65)/.35;
+  if(i===si2)a=Math.max(0,1-f/.35);
+  drawCover(images[i===si2?si2-1:i],a);
+  if(f>.65&&images[i+1]&&i+1!==si2)drawCover(images[i+1],(f-.65)/.35);}
  const si=STATIONS.findIndex(s=>s.sentence);
  bigSentence.style.opacity=Math.max(0,1-Math.abs(t-si)*1.6);
  sideText.style.visibility=STATIONS[Math.round(t)].sentence?"hidden":"visible";}
