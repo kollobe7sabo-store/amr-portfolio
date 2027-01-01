@@ -37,3 +37,13 @@ body{background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Taho
 }
 
 #st-link{display:inline-block;margin-top:14px;color:var(--accent);font-weight:800;text-decoration:underline;text-underline-offset:5px}
+
+#gallery{max-width:1100px;margin:0 auto;padding:8vh 6vw}
+.g-row{display:flex;gap:5vw;align-items:center;margin-bottom:14vh}
+.g-row.rev{flex-direction:row-reverse}
+.g-collage{position:relative;flex:1.2;height:62vh}
+.g-collage img{position:absolute;left:var(--x);top:var(--y);width:58%;border:8px solid #fff;border-radius:6px;box-shadow:0 18px 40px rgba(60,40,10,.25);transform:rotate(var(--r));filter:sepia(.25) saturate(.9)}
+.g-text{flex:1}
+.g-text h3{font-size:30px;margin-bottom:14px}
+.g-text p{font-size:18px;line-height:1.9}
+@media(max-width:700px){.g-row,.g-row.rev{flex-direction:column}.g-collage{width:100%;height:52vh}}
